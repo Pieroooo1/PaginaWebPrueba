@@ -1,0 +1,59 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%-- Layout reutilizable. Antes de incluirlo, define:
+     <c:set var="seccion" value="dashboard"/>  y  <c:set var="titulo" value="..."/> --%>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-top">
+            <svg class="sello" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" stroke="#E0BB6A" stroke-width="3"/>
+                <path d="M50 26l5.2 11.2 12.2 1.7-8.9 8.6 2.1 12.1L50 53.9 37.4 59.7l2.1-12.1-8.9-8.6 12.2-1.7z" fill="#E0BB6A"/>
+            </svg>
+            <div>
+                <b>Sistema de Tramites</b>
+                <span>EESPP Lamas</span>
+            </div>
+        </div>
+
+        <nav class="sb-nav">
+            <span class="sb-eyebrow">Menu</span>
+            <a class="sb-item ${seccion == 'dashboard' ? 'activo' : ''}" href="${pageContext.request.contextPath}/dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                Dashboard
+            </a>
+            <a class="sb-item ${seccion == 'duplicados' ? 'activo' : ''}" href="${pageContext.request.contextPath}/duplicados">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V4a2 2 0 0 1 2-2h8"/></svg>
+                Duplicados
+            </a>
+            <a class="sb-item ${seccion == 'traslados' ? 'activo' : ''}" href="${pageContext.request.contextPath}/traslados">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                Traslados
+            </a>
+            <a class="sb-item ${seccion == 'expedientes' ? 'activo' : ''}" href="${pageContext.request.contextPath}/expedientes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Expedientes
+            </a>
+            <a class="sb-item ${seccion == 'reportes' ? 'activo' : ''}" href="${pageContext.request.contextPath}/reportes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Reportes
+            </a>
+        </nav>
+
+        <div class="sb-bottom">
+            <div class="sb-avatar">${fn:toUpperCase(fn:substring(usuario.nombre, 0, 1))}</div>
+            <div class="sb-userinfo">
+                <b>${usuario.nombre}</b>
+                <span>${usuario.rol}</span>
+            </div>
+            <a class="sb-logout" href="${pageContext.request.contextPath}/logout" title="Cerrar sesion">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <h1>${titulo}</h1>
+            <span class="fecha">Escuela de Educacion Superior Pedagogica Publica</span>
+        </header>
+        <main class="contenido">
